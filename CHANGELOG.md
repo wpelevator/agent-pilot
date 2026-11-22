@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.1 (2026-11-22)
+
+- Refresh the bundled Composer dependencies without changing PHP compatibility. ([`2a12e55`](https://github.com/wpelevator/basement/commit/2a12e556747ffdb182f8961d98b6115048ab69af))
+
 ## 0.12.0 (2026-10-31)
 
 - Publish published skills and Agent Plugins as an Agentic Resource Discovery manifest at `/.well-known/ard.json`, advertised with a `<link rel="ard">` tag, so that clients that discover resources by domain can find them. Integrations can add or change entries with the `agent_pilot__ard_entries` filter. ([`749f313`](https://github.com/wpelevator/basement/commit/749f313d449403c5490583feab42632d8166973c))
