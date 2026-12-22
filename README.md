@@ -121,7 +121,7 @@ Agent Pilot generates `SKILL.md` from:
 - Front matter:
   - `name` from the post slug.
   - `description` from the post excerpt.
-  - `compatibility` from `agent_pilot__compatibility`.
+  - `compatibility` from `agent_pilot__compatibility`, left out when empty.
   - Values are emitted as plain YAML scalars and quoted only when required.
 - Body:
   - A top-level heading from the post title.
@@ -394,6 +394,36 @@ Whether contents are carried as `text` or as a base64 `blob` follows the media t
 
 The bare package URI reads as every file the package publishes, which the specification allows a read to answer with, so a client takes a whole package in one round trip and each file still arrives under its own media type rather than packed into an archive it would have to unpack. The generated ZIP stays an HTTP download, since a client that can fetch it needs no help and one that cannot can read the files here.
 
+### Skills extension
+
+The server implements the MCP [skills extension](https://modelcontextprotocol.io/seps/2640-skills-extension) (`io.modelcontextprotocol/skills`), so that a host which supports it can find and load this site's skills without installing them. Host support is still limited: see the [extension support matrix](https://modelcontextprotocol.io/extensions/client-matrix).
+
+| Method | Answers |
+| --- | --- |
+| `skills/list` | Every published skill, with its frontmatter and the URI, SHA-256 digest and size of each of its files. |
+| `skills/get` | The same entry for one skill, by the URI of its `SKILL.md`. |
+| `resources/read` | One file of a skill. |
+| `resources/directory/read` | The files and directories directly inside one directory of a skill. |
+
+```text
+skill://{name}/SKILL.md
+skill://{name}/references/guide.md
+skill://{name}/scripts/run.sh
+```
+
+An unpublished skill is not listed, so that a host doesn't offer a draft to its model. A caller who may read it can still load it by URI. Agent Plugins are not listed as skills.
+
+A skill is served only when a host can accept it. Otherwise it is missing from `skills/list` and `skills/get` answers with `-32602`:
+
+- The slug is at most 64 lowercase letters, numbers and single hyphens.
+- The excerpt is not empty and at most 1024 characters.
+- The compatibility note is at most 500 characters.
+- The skill has at most 512 files and 16 MiB in total.
+
+The editor's **Agent Skill** panel shows a warning when the slug, excerpt or compatibility note of a saved skill breaks these rules.
+
+`skills/list` generates every file of every published skill to compute the digests, and returns all of them in one page.
+
 ### Authentication
 
 Every request must be authenticated. The server accepts, in order:
@@ -430,9 +460,9 @@ The server is dual-era, answering both the current revision and the handshake-ba
 | `2026-07-28` | Current. No handshake; per-request `_meta` protocol version, `server/discover`, `resultType` on results |
 | `2025-11-25`, `2025-06-18`, `2025-03-26` | Legacy `initialize` handshake with an `Mcp-Session-Id` |
 
-Implemented methods: `initialize`, `notifications/initialized`, `server/discover`, `ping`, `tools/list`, `tools/call`. `DELETE` terminates a session.
+Implemented methods: `initialize`, `notifications/initialized`, `server/discover`, `ping`, `tools/list`, `tools/call`, `resources/list`, `resources/read`, `resources/directory/read`, `skills/list` and `skills/get`. `DELETE` terminates a session.
 
-Every response is `application/json`. The transport permits either that or an SSE stream, and since this server never sends a message the client did not ask for, it does not open one — a `GET` is answered with `405`, as the specification requires of a server that offers no stream. Resources, prompts, streaming and `notifications/tools/list_changed` are not implemented.
+Every response is `application/json`. The transport permits either that or an SSE stream, and since this server never sends a message the client did not ask for, it does not open one — a `GET` is answered with `405`, as the specification requires of a server that offers no stream. Resource templates, resource subscriptions, prompts, streaming and `notifications/tools/list_changed` are not implemented.
 
 Requests without an `Origin` header are accepted so desktop and server-side MCP clients can connect. When a browser sends the header, its origin must match the site's own address unless an integration extends the allowlist with `agent_pilot__mcp_allowed_origins`. The check runs after authentication, so a client that has never authenticated receives the OAuth challenge it can act on rather than a bare 403; both checks still have to pass and neither dispatches anything.
 

@@ -12,10 +12,10 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: agent-pilot.php:3
-#: php/class-plugin.php:154
-#: php/class-plugin.php:162
-#: php/class-plugin.php:163
-#: php/class-plugin.php:276
+#: php/class-plugin.php:156
+#: php/class-plugin.php:164
+#: php/class-plugin.php:165
+#: php/class-plugin.php:278
 msgid "Agent Pilot"
 msgstr ""
 
@@ -140,204 +140,208 @@ msgstr ""
 msgid "ZipArchive class is not available. Please ensure the PHP zip extension is installed and enabled."
 msgstr ""
 
-#: php/class-plugin.php:155
+#: php/class-plugin.php:157
 msgid "Interact with this WordPress site."
 msgstr ""
 
-#: php/class-plugin.php:172
+#: php/class-plugin.php:174
 msgid "Agent Pilot Settings"
 msgstr ""
 
-#: php/class-plugin.php:173
-#: php/class-plugin.php:247
+#: php/class-plugin.php:175
+#: php/class-plugin.php:249
 msgid "Settings"
 msgstr ""
 
-#: php/class-plugin.php:181
-#: php/class-plugin.php:236
+#: php/class-plugin.php:183
+#: php/class-plugin.php:238
 msgid "Skills"
 msgstr ""
 
-#: php/class-plugin.php:182
+#: php/class-plugin.php:184
 #: js/blocks/agent-plugin/index.js:31
 msgid "Add Skill"
 msgstr ""
 
-#: php/class-plugin.php:186
-#: php/class-plugin.php:241
+#: php/class-plugin.php:188
+#: php/class-plugin.php:243
 msgid "Plugins"
 msgstr ""
 
-#: php/class-plugin.php:187
+#: php/class-plugin.php:189
 msgid "Add Plugin"
 msgstr ""
 
-#: php/class-plugin.php:277
-#: php/class-plugin.php:562
-#: php/class-plugin.php:571
-#: php/class-plugin.php:572
+#: php/class-plugin.php:279
+#: php/class-plugin.php:582
+#: php/class-plugin.php:591
+#: php/class-plugin.php:592
 msgid "Agent Skills"
 msgstr ""
 
 #. translators: 1: CLI install command wrapped in code tags, 2: opening anchor tag to the skills npm package, 3: closing anchor tag
-#: php/class-plugin.php:282
+#: php/class-plugin.php:284
 #, php-format
 msgid "Use %1$s to install the skills using the %2$sskills package%3$s."
 msgstr ""
 
-#: php/class-plugin.php:291
+#: php/class-plugin.php:293
 msgid "Manage Skills"
 msgstr ""
 
-#: php/class-plugin.php:297
+#: php/class-plugin.php:299
 msgid "Discovery Index"
 msgstr ""
 
-#: php/class-plugin.php:302
+#: php/class-plugin.php:304
 msgid "Well-known index of the Agent Skills published on this site."
 msgstr ""
 
-#: php/class-plugin.php:308
-#: php/class-plugin.php:615
-#: php/class-plugin.php:619
+#: php/class-plugin.php:310
+#: php/class-plugin.php:635
+#: php/class-plugin.php:639
 msgid "Agent Plugins"
 msgstr ""
 
-#: php/class-plugin.php:309
+#: php/class-plugin.php:311
 msgid "Create portable Agent Plugin packages, then download and extract the generated ZIP with a compatible installer."
 msgstr ""
 
-#: php/class-plugin.php:312
+#: php/class-plugin.php:314
 msgid "Manage Plugins"
 msgstr ""
 
-#: php/class-plugin.php:315
+#: php/class-plugin.php:317
 msgid "Compose published Agent Skills and optional MCP server definitions into a package."
 msgstr ""
 
-#: php/class-plugin.php:329
-#: php/class-plugin.php:356
+#: php/class-plugin.php:331
+#: php/class-plugin.php:358
 msgid "MCP Server"
 msgstr ""
 
-#: php/class-plugin.php:330
+#: php/class-plugin.php:332
 msgid "Publish the available WordPress Abilities as MCP tools so that agent clients can call them directly."
 msgstr ""
 
-#: php/class-plugin.php:334
+#: php/class-plugin.php:336
 msgid "This site does not have the WordPress Abilities API, which requires WordPress 6.9 or newer. The MCP server has nothing to expose until it is available."
 msgstr ""
 
 #. translators: %s: OAuth Pilot plugin link
-#: php/class-plugin.php:344
+#: php/class-plugin.php:346
 #, php-format
 msgid "Install and activate %s to enable simple authentication for all major AI apps and clients such as ChatGPT and Claude."
 msgstr ""
 
-#: php/class-plugin.php:360
+#: php/class-plugin.php:362
 msgid "Enable MCP server"
 msgstr ""
 
-#: php/class-plugin.php:362
+#: php/class-plugin.php:364
 msgid "Abilities are exposed only when they opt in with the mcp.public meta flag, and every call still runs the ability's own permission check."
 msgstr ""
 
-#: php/class-plugin.php:366
+#: php/class-plugin.php:368
 msgid "MCP Server Address"
 msgstr ""
 
-#: php/class-plugin.php:371
+#: php/class-plugin.php:373
 msgid "URL of the MCP server. Clients that support OAuth discover the rest on their own."
 msgstr ""
 
-#: php/class-plugin.php:377
+#: php/class-plugin.php:379
 msgid "MCP Tools"
 msgstr ""
 
-#: php/class-plugin.php:396
+#: php/class-plugin.php:398
 msgid "Select the registered WordPress abilities to disable in MCP clients and prevent them from calling as tools."
 msgstr ""
 
-#: php/class-plugin.php:409
+#: php/class-plugin.php:411
 msgid "No abilities are available for MCP mapping."
 msgstr ""
 
-#: php/class-plugin.php:438
+#: php/class-plugin.php:440
 msgid "Copy"
 msgstr ""
 
-#: php/class-plugin.php:439
+#: php/class-plugin.php:441
 msgid "Open"
 msgstr ""
 
-#: php/class-plugin.php:446
+#: php/class-plugin.php:448
 msgid "View"
 msgstr ""
 
-#: php/class-plugin.php:447
+#: php/class-plugin.php:449
 msgid "Add New"
 msgstr ""
 
-#: php/class-plugin.php:466
+#: php/class-plugin.php:468
 msgid "Absolute permalink for the human-readable Agent Skill."
 msgstr ""
 
-#: php/class-plugin.php:525
+#: php/class-plugin.php:523
+msgid "Why the skill cannot be served to MCP clients as a skill."
+msgstr ""
+
+#: php/class-plugin.php:545
 msgid "Absolute URL for the generated SKILL.md file."
 msgstr ""
 
-#: php/class-plugin.php:547
+#: php/class-plugin.php:567
 msgid "Absolute URL for the generated skill ZIP archive."
 msgstr ""
 
-#: php/class-plugin.php:563
-#: js/blocks/agent-skill/skill-files-panel.js:32
+#: php/class-plugin.php:583
+#: js/blocks/agent-skill/skill-files-panel.js:45
 msgid "Agent Skill"
 msgstr ""
 
-#: php/class-plugin.php:564
+#: php/class-plugin.php:584
 msgid "Add New Agent Skill"
 msgstr ""
 
-#: php/class-plugin.php:565
+#: php/class-plugin.php:585
 msgid "Edit Agent Skill"
 msgstr ""
 
-#: php/class-plugin.php:566
+#: php/class-plugin.php:586
 msgid "New Agent Skill"
 msgstr ""
 
-#: php/class-plugin.php:567
+#: php/class-plugin.php:587
 msgid "View Agent Skill"
 msgstr ""
 
-#: php/class-plugin.php:568
+#: php/class-plugin.php:588
 msgid "Search Agent Skills"
 msgstr ""
 
-#: php/class-plugin.php:569
+#: php/class-plugin.php:589
 msgid "No agent skills found."
 msgstr ""
 
-#: php/class-plugin.php:570
+#: php/class-plugin.php:590
 msgid "No agent skills found in Trash."
 msgstr ""
 
-#: php/class-plugin.php:605
+#: php/class-plugin.php:625
 msgid "Agent Skills compatibility requirements."
 msgstr ""
 
-#: php/class-plugin.php:616
+#: php/class-plugin.php:636
 #: js/blocks/agent-plugin/index.js:61
 #: js/blocks/agent-plugin/plugin-files-panel.js:64
 msgid "Agent Plugin"
 msgstr ""
 
-#: php/class-plugin.php:617
+#: php/class-plugin.php:637
 msgid "Add New Agent Plugin"
 msgstr ""
 
-#: php/class-plugin.php:618
+#: php/class-plugin.php:638
 msgid "Edit Agent Plugin"
 msgstr ""
 
@@ -417,15 +421,27 @@ msgstr ""
 msgid "The paths this skill packages, which are the values the file argument accepts."
 msgstr ""
 
-#: php/class-skill-post.php:246
+#: php/class-skill-post.php:155
+msgid "The slug must be at most 64 lowercase letters, numbers and single hyphens."
+msgstr ""
+
+#: php/class-skill-post.php:159
+msgid "An excerpt of at most 1024 characters is required as the description."
+msgstr ""
+
+#: php/class-skill-post.php:163
+msgid "Compatibility must be at most 500 characters."
+msgstr ""
+
+#: php/class-skill-post.php:285
 msgid "References"
 msgstr ""
 
-#: php/class-skill-post.php:251
+#: php/class-skill-post.php:290
 msgid "Assets"
 msgstr ""
 
-#: php/class-skill-post.php:256
+#: php/class-skill-post.php:295
 msgid "Scripts"
 msgstr ""
 
@@ -463,6 +479,7 @@ msgstr ""
 
 #. translators: %s: the requested resource URI.
 #: php/mcp/class-resources.php:88
+#: php/mcp/class-skill-resources.php:108
 #, php-format
 msgid "Resource not found: %s"
 msgstr ""
@@ -473,46 +490,46 @@ msgstr ""
 msgid "Every file %s publishes, read at once."
 msgstr ""
 
-#: php/mcp/class-server.php:135
+#: php/mcp/class-server.php:138
 msgid "The request body is not valid JSON."
 msgstr ""
 
-#: php/mcp/class-server.php:217
+#: php/mcp/class-server.php:220
 msgid "This site does not have the WordPress Abilities API."
 msgstr ""
 
-#: php/mcp/class-server.php:280
+#: php/mcp/class-server.php:283
 msgid "The request body is not a single JSON-RPC message."
 msgstr ""
 
-#: php/mcp/class-server.php:287
+#: php/mcp/class-server.php:290
 msgid "The request is not a valid JSON-RPC 2.0 message."
 msgstr ""
 
-#: php/mcp/class-server.php:308
+#: php/mcp/class-server.php:311
 msgid "Unsupported protocol version"
 msgstr ""
 
 #. translators: %s: the requested JSON-RPC method name.
-#: php/mcp/class-server.php:384
+#: php/mcp/class-server.php:396
 #, php-format
 msgid "Method not found: %s"
 msgstr ""
 
-#: php/mcp/class-server.php:426
+#: php/mcp/class-server.php:438
 msgid "A tool name is required."
 msgstr ""
 
-#: php/mcp/class-server.php:445
+#: php/mcp/class-server.php:516
 msgid "A resource URI is required."
 msgstr ""
 
-#: php/mcp/class-server.php:478
+#: php/mcp/class-server.php:564
 msgid "WordPress"
 msgstr ""
 
 #. translators: %s: the site name.
-#: php/mcp/class-server.php:493
+#: php/mcp/class-server.php:579
 #, php-format
 msgid "Tools on this server are WordPress Abilities published by %s. Each tool runs with the permissions of the authenticated WordPress user, so a call may be refused even when the tool is listed."
 msgstr ""
@@ -523,6 +540,18 @@ msgstr ""
 
 #: php/mcp/class-settings.php:35
 msgid "Abilities excluded from Agent Pilot MCP tools."
+msgstr ""
+
+#. translators: %s: the requested resource URI.
+#: php/mcp/class-skill-resources.php:90
+#, php-format
+msgid "No skill is served at %s"
+msgstr ""
+
+#. translators: %s: the requested resource URI.
+#: php/mcp/class-skill-resources.php:131
+#, php-format
+msgid "Not a directory: %s"
 msgstr ""
 
 #. translators: %s: the requested MCP tool name.
@@ -733,19 +762,23 @@ msgstr ""
 msgid "Add skill resource"
 msgstr ""
 
-#: js/blocks/agent-skill/skill-files-panel.js:37
+#: js/blocks/agent-skill/skill-files-panel.js:50
+msgid "MCP clients cannot load this skill:"
+msgstr ""
+
+#: js/blocks/agent-skill/skill-files-panel.js:63
 msgid "Skill File"
 msgstr ""
 
-#: js/blocks/agent-skill/skill-files-panel.js:50
+#: js/blocks/agent-skill/skill-files-panel.js:76
 msgid "Save with a valid name to generate the skill file URL."
 msgstr ""
 
-#: js/blocks/agent-skill/skill-files-panel.js:60
+#: js/blocks/agent-skill/skill-files-panel.js:86
 msgid "Skill Archive"
 msgstr ""
 
-#: js/blocks/agent-skill/skill-files-panel.js:73
+#: js/blocks/agent-skill/skill-files-panel.js:99
 msgid "Save with a valid name to generate the skill archive URL."
 msgstr ""
 

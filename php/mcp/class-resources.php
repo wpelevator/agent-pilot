@@ -195,18 +195,20 @@ class Resources {
 	 * Text is sent as text and everything else as base64, which is the only way
 	 * the protocol carries bytes that are not valid UTF-8.
 	 */
-	private function to_contents( string $uri, Package_File $file ): array {
+	public function to_contents( string $uri, Package_File $file ): array {
 		$mime_type = $file->get_mime_type();
+		$bytes = $file->get_contents();
 
 		$contents = [
 			'uri' => $uri,
 			'mimeType' => $mime_type,
 		];
 
-		if ( $this->is_text( $mime_type ) ) {
-			$contents['text'] = $file->get_contents();
+		// JSON can only carry valid UTF-8, so anything else would arrive altered.
+		if ( $this->is_text( $mime_type ) && preg_match( '//u', $bytes ) ) {
+			$contents['text'] = $bytes;
 		} else {
-			$contents['blob'] = base64_encode( $file->get_contents() );
+			$contents['blob'] = base64_encode( $bytes );
 		}
 
 		return $contents;

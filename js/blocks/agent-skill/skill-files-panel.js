@@ -1,4 +1,10 @@
-import { Button, ExternalLink, Flex, FlexItem } from '@wordpress/components';
+import {
+	Button,
+	ExternalLink,
+	Flex,
+	FlexItem,
+	Notice,
+} from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import {
 	PluginDocumentSettingPanel,
@@ -9,18 +15,25 @@ import { __ } from '@wordpress/i18n';
 const POST_TYPE = 'agent_skill';
 
 export default function SkillFilesPanel() {
-	const { fileUrl, zipUrl, postStatus, postType } = useSelect( ( select ) => {
-		const { getCurrentPost, getCurrentPostType, getEditedPostAttribute } =
-			select( editorStore );
-		const post = getCurrentPost();
+	const { errors, fileUrl, zipUrl, postStatus, postType } = useSelect(
+		( select ) => {
+			const {
+				getCurrentPost,
+				getCurrentPostType,
+				getEditedPostAttribute,
+			} = select( editorStore );
+			const post = getCurrentPost();
 
-		return {
-			fileUrl: post?.skill_file_url || '',
-			zipUrl: post?.skill_zip_url || '',
-			postStatus: getEditedPostAttribute( 'status' ),
-			postType: getCurrentPostType(),
-		};
-	}, [] );
+			return {
+				errors: post?.skill_validation,
+				fileUrl: post?.skill_file_url || '',
+				zipUrl: post?.skill_zip_url || '',
+				postStatus: getEditedPostAttribute( 'status' ),
+				postType: getCurrentPostType(),
+			};
+		},
+		[]
+	);
 
 	if ( POST_TYPE !== postType || 'auto-draft' === postStatus ) {
 		return null;
@@ -32,6 +45,19 @@ export default function SkillFilesPanel() {
 			title={ __( 'Agent Skill', 'wpelevator-agent-pilot' ) }
 			className="agent-pilot-skill-files-panel"
 		>
+			{ errors?.length > 0 && (
+				<Notice status="warning" isDismissible={ false }>
+					{ __(
+						'MCP clients cannot load this skill:',
+						'wpelevator-agent-pilot'
+					) }
+					<ul>
+						{ errors.map( ( error ) => (
+							<li key={ error }>{ error }</li>
+						) ) }
+					</ul>
+				</Notice>
+			) }
 			<Flex align="center" justify="space-between">
 				<FlexItem className="editor-post-panel__row-label">
 					{ __( 'Skill File', 'wpelevator-agent-pilot' ) }
