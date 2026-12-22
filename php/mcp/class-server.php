@@ -50,6 +50,8 @@ class Server {
 
 	private Resources $resources;
 
+	private Skill_Resources $skills;
+
 	private Authentication $authentication;
 
 	private Sessions $sessions;
@@ -66,9 +68,10 @@ class Server {
 	 */
 	private ?string $challenge = null;
 
-	public function __construct( Tools $tools, Resources $resources, Authentication $authentication, Sessions $sessions, Settings $settings, string $version = '' ) {
+	public function __construct( Tools $tools, Resources $resources, Skill_Resources $skills, Authentication $authentication, Sessions $sessions, Settings $settings, string $version = '' ) {
 		$this->tools = $tools;
 		$this->resources = $resources;
+		$this->skills = $skills;
 		$this->authentication = $authentication;
 		$this->sessions = $sessions;
 		$this->settings = $settings;
@@ -375,6 +378,15 @@ class Server {
 
 			case 'resources/read':
 				return $this->handle_resources_read( $params );
+
+			case 'resources/directory/read':
+				return $this->handle_resources_directory_read( $params );
+
+			case 'skills/list':
+				return $this->to_cacheable( [ 'skills' => $this->skills->get_entries() ] );
+
+			case 'skills/get':
+				return $this->handle_skills_get( $params );
 		}
 
 		return new WP_Error(
@@ -437,6 +449,65 @@ class Server {
 	 * @return array|WP_Error
 	 */
 	private function handle_resources_read( array $params ) {
+		$uri = $this->get_uri_param( $params );
+
+		if ( is_wp_error( $uri ) ) {
+			return $uri;
+		}
+
+		$contents = Skill_Resources::is_skill_uri( $uri )
+			? $this->skills->read( $uri )
+			: $this->resources->read( $uri );
+
+		if ( is_wp_error( $contents ) ) {
+			return $contents;
+		}
+
+		return [ 'contents' => $contents ];
+	}
+
+	/**
+	 * @return array|WP_Error
+	 */
+	private function handle_resources_directory_read( array $params ) {
+		$uri = $this->get_uri_param( $params );
+
+		if ( is_wp_error( $uri ) ) {
+			return $uri;
+		}
+
+		$resources = $this->skills->read_directory( $uri );
+
+		if ( is_wp_error( $resources ) ) {
+			return $resources;
+		}
+
+		return $this->to_cacheable( [ 'resources' => $resources ] );
+	}
+
+	/**
+	 * @return array|WP_Error
+	 */
+	private function handle_skills_get( array $params ) {
+		$uri = $this->get_uri_param( $params );
+
+		if ( is_wp_error( $uri ) ) {
+			return $uri;
+		}
+
+		$entry = $this->skills->get_entry( $uri );
+
+		if ( is_wp_error( $entry ) ) {
+			return $entry;
+		}
+
+		return $this->to_cacheable( [ 'skill' => $entry ] );
+	}
+
+	/**
+	 * @return string|WP_Error
+	 */
+	private function get_uri_param( array $params ) {
 		$uri = (string) ( $params['uri'] ?? '' );
 
 		if ( '' === $uri ) {
@@ -447,13 +518,23 @@ class Server {
 			);
 		}
 
-		$contents = $this->resources->read( $uri );
+		return $uri;
+	}
 
-		if ( is_wp_error( $contents ) ) {
-			return $contents;
-		}
-
-		return [ 'contents' => $contents ];
+	/**
+	 * Add the freshness hints the skills extension requires on its results.
+	 *
+	 * What is served depends on who is asking and changes with every edit, so a
+	 * result is stale at once and never to be shared between callers.
+	 */
+	private function to_cacheable( array $result ): array {
+		return array_merge(
+			$result,
+			[
+				'ttlMs' => 0,
+				'cacheScope' => 'private',
+			]
+		);
 	}
 
 	private function get_capabilities(): array {
@@ -467,6 +548,11 @@ class Server {
 				// Same reasoning, and nothing to subscribe to without a stream.
 				'listChanged' => false,
 				'subscribe' => false,
+			],
+			'extensions' => [
+				Skill_Resources::EXTENSION => [
+					'directoryRead' => true,
+				],
 			],
 		];
 	}

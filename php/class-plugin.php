@@ -62,19 +62,21 @@ class Plugin {
 		$this->ard_discovery = new Ard_Discovery( $this->skills, $this->agent_plugins, $this->discovery, $this->plugin_discovery, $response_emitter );
 
 		$this->mcp_settings = new MCP\Settings();
+		$mcp_resources = new MCP\Resources(
+			/*
+			 * Resolved per request rather than at construction, so that a
+			 * listing reflects who is asking: each collection holds only the
+			 * packages the current caller is allowed to see.
+			 */
+			fn (): array => [
+				self::RESOURCE_COLLECTION_SKILLS => $this->skills->get_readable_skills(),
+				self::RESOURCE_COLLECTION_PLUGINS => $this->agent_plugins->get_readable_plugins(),
+			]
+		);
 		$this->mcp_server = new MCP\Server(
 			new MCP\Tools( $this->mcp_settings ),
-			new MCP\Resources(
-				/*
-				 * Resolved per request rather than at construction, so that a
-				 * listing reflects who is asking: each collection holds only the
-				 * packages the current caller is allowed to see.
-				 */
-				fn (): array => [
-					self::RESOURCE_COLLECTION_SKILLS => $this->skills->get_readable_skills(),
-					self::RESOURCE_COLLECTION_PLUGINS => $this->agent_plugins->get_readable_plugins(),
-				]
-			),
+			$mcp_resources,
+			new MCP\Skill_Resources( fn (): array => $this->skills->get_readable_skills(), $mcp_resources ),
 			new MCP\Authentication(),
 			new MCP\Sessions(),
 			$this->mcp_settings,
@@ -508,6 +510,24 @@ class Plugin {
 			]
 		);
 
+		register_rest_field(
+			self::POST_TYPE_AGENT_SKILL,
+			'skill_validation',
+			[
+				'get_callback' => function ( array $post ): array {
+					$skill = Skill_Post::from_post_id( (int) $post['id'] );
+
+					return $skill ? $skill->get_errors() : [];
+				},
+				'schema' => [
+					'description' => __( 'Why the skill cannot be served to MCP clients as a skill.', 'wpelevator-agent-pilot' ),
+					'type' => 'array',
+					'items' => [ 'type' => 'string' ],
+					'context' => [ 'edit' ],
+					'readonly' => true,
+				],
+			]
+		);
 		register_rest_field(
 			self::POST_TYPE_AGENT_SKILL,
 			'skill_file_url',

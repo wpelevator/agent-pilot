@@ -22,6 +22,12 @@ class Yaml {
 	 */
 	private const INDICATOR_CHARACTERS = "-?:,[]{}#&*!|>'\"%@`";
 
+	/**
+	 * Characters that may not appear unescaped in YAML, or that some parsers
+	 * read as a line break.
+	 */
+	private const UNPRINTABLE_PATTERN = '/[\x{0}-\x{1F}\x{7F}-\x{9F}\x{2028}\x{2029}\x{FEFF}]/u';
+
 	private array $data;
 
 	public function __construct( array $data ) {
@@ -83,7 +89,14 @@ class Yaml {
 		$value = (string) $value;
 
 		if ( $this->needs_quoting( $value ) ) {
-			return (string) wp_json_encode( $value, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+			$encoded = (string) wp_json_encode( $value, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+
+			// JSON leaves some of these as they are, which YAML does not allow.
+			return (string) preg_replace_callback(
+				self::UNPRINTABLE_PATTERN,
+				fn ( array $matches ): string => "\x7f" === $matches[0] ? '\u007f' : trim( (string) wp_json_encode( $matches[0] ), '"' ),
+				$encoded
+			);
 		}
 
 		return $value;
@@ -102,11 +115,16 @@ class Yaml {
 			return true; // A leading indicator character would change the YAML node type.
 		}
 
-		if ( preg_match( '/[\r\n\t\'"]|: |:$| #/', $value ) ) {
-			return true; // Quotes, control whitespace, mapping separators and comments need escaping.
+		if ( preg_match( '/[\'"]|: |:$| #/', $value ) || preg_match( self::UNPRINTABLE_PATTERN, $value ) ) {
+			return true; // Quotes, control characters, mapping separators and comments need escaping.
 		}
 
-		if ( is_numeric( $value ) || preg_match( '/^(true|false|yes|no|on|off|null|~)$/i', $value ) ) {
+		// Numbers in other notations, dates and times all start this way.
+		if ( preg_match( '/^([0-9+.]|=$|<<$)/', $value ) ) {
+			return true;
+		}
+
+		if ( is_numeric( $value ) || preg_match( '/^(true|false|yes|no|y|n|on|off|null|~)$/i', $value ) ) {
 			return true; // Quote values that YAML would cast away from a string.
 		}
 

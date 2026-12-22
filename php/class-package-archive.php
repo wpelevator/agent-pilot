@@ -18,7 +18,7 @@ class Package_Archive {
 	 * Bump when the generated archive changes shape, so that files cached by an
 	 * earlier version are passed over instead of served.
 	 */
-	private const CACHE_VERSION = 'v1';
+	private const CACHE_VERSION = 'v2';
 
 	public function is_supported(): bool {
 		return Zip_File::is_supported();

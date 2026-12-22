@@ -17,6 +17,12 @@ class Skill_Post extends Post implements Agent_Package {
 
 	public const NAME_PATTERN = '[a-z0-9]+(?:-[a-z0-9]+)*';
 
+	public const NAME_MAX_LENGTH = 64;
+
+	public const DESCRIPTION_MAX_LENGTH = 1024;
+
+	public const COMPATIBILITY_MAX_LENGTH = 500;
+
 	public const FILE_SKILL_MD = 'SKILL.md';
 
 	public const META_KEY_COMPATIBILITY = 'agent_pilot__compatibility';
@@ -120,11 +126,44 @@ class Skill_Post extends Post implements Agent_Package {
 	}
 
 	public function get_front_matter(): array {
-		return [
+		$front_matter = [
 			'name' => $this->get_name(),
 			'description' => $this->get_description(),
-			'compatibility' => $this->get_compatibility(),
 		];
+
+		// The field is optional, and may not be empty when present.
+		$compatibility = $this->get_compatibility();
+
+		if ( '' !== $compatibility ) {
+			$front_matter['compatibility'] = $compatibility;
+		}
+
+		return $front_matter;
+	}
+
+	/**
+	 * Where the frontmatter breaks the Agent Skills specification.
+	 *
+	 * @return string[]
+	 */
+	public function get_errors(): array {
+		$errors = [];
+		$name = $this->get_name();
+		$description_length = mb_strlen( $this->get_description(), 'UTF-8' );
+
+		if ( strlen( $name ) > self::NAME_MAX_LENGTH || ! preg_match( '/^' . self::NAME_PATTERN . '$/D', $name ) ) {
+			$errors[] = __( 'The slug must be at most 64 lowercase letters, numbers and single hyphens.', 'wpelevator-agent-pilot' );
+		}
+
+		if ( 0 === $description_length || $description_length > self::DESCRIPTION_MAX_LENGTH ) {
+			$errors[] = __( 'An excerpt of at most 1024 characters is required as the description.', 'wpelevator-agent-pilot' );
+		}
+
+		if ( mb_strlen( $this->get_compatibility(), 'UTF-8' ) > self::COMPATIBILITY_MAX_LENGTH ) {
+			$errors[] = __( 'Compatibility must be at most 500 characters.', 'wpelevator-agent-pilot' );
+		}
+
+		return $errors;
 	}
 
 	/**

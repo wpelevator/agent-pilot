@@ -71,7 +71,7 @@ class Skill_Post_Test extends \WP_UnitTestCase {
 		$this->assertSame( 'Code Review', $skill->get_title(), 'Skill titles should come from the post title.' );
 		$this->assertSame( 'Review "code" safely.', $skill->get_description(), 'Skill description should come from the post excerpt.' );
 		$this->assertSame(
-			"---\nname: code-review\ndescription: \"Review \\\"code\\\" safely.\"\ncompatibility: \"\"\n---\n\n# Code Review\n\n## Review process\n\nInspect **changes**.\n\n- Find bugs\n- Report risks\n\n```\ncomposer test\n```\n",
+			"---\nname: code-review\ndescription: \"Review \\\"code\\\" safely.\"\n---\n\n# Code Review\n\n## Review process\n\nInspect **changes**.\n\n- Find bugs\n- Report risks\n\n```\ncomposer test\n```\n",
 			$skill->get_as_markdown(),
 			'Supported editor blocks should export as deterministic Markdown with front matter quoted only when required.'
 		);

@@ -189,7 +189,7 @@ class Discovery {
 
 			if ( self::SKILL_FORMAT_MD === $skill_format ) {
 				$skill_markdown = $this->cache->get(
-					sprintf( 'skill-md-v2-%d-%s', $skill->get_id(), $skill->get_hash() ),
+					sprintf( 'skill-md-v3-%d-%s', $skill->get_id(), $skill->get_hash() ),
 					fn (): string => $skill->get_as_markdown(),
 					HOUR_IN_SECONDS
 				);
