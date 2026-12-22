@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.0 (2026-12-22)
+
+- Serve skills to MCP clients through the skills extension, with `skills/list`, `skills/get` and `resources/directory/read`. `SKILL.md` now leaves out an empty `compatibility` field and quotes more values that YAML would not read as text. ([`df5e412`](https://github.com/wpelevator/basement/commit/df5e41246aa7c0ce096ce5a74ed2c02cf513f54b))
+
 ## 0.12.1 (2026-11-22)
 
 - Refresh the bundled Composer dependencies without changing PHP compatibility. ([`2a12e55`](https://github.com/wpelevator/basement/commit/2a12e556747ffdb182f8961d98b6115048ab69af))
